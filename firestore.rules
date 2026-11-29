@@ -72,6 +72,20 @@ service cloud.firestore {
       allow delete: if isMgr();
     }
 
+    match /fv_threads/{u} {
+      allow read: if isMgr() || (isUser() && u == uname());
+      allow create, update: if isMgr() || (isUser() && u == uname());
+      allow delete: if isMgr();
+      match /msgs/{m} {
+        allow read: if isMgr() || (isUser() && u == uname());
+        allow create: if (isMgr() || (isUser() && u == uname()))
+          && request.resource.data.from == uname()
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if isMgr();
+      }
+    }
+
     match /fv_tracks/{id} {
       allow read: if isMgr() || (isUser() && resource.data.username == uname());
       allow create: if isUser() && request.resource.data.username == uname()

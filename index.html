@@ -282,7 +282,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 .mob .toolbar .grow{display:none}
 .mob .toolbar .btn{flex:1 1 100%;padding:13px}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px -14px rgba(0,0,0,.4)}
-.bnav-in{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:560px}
+.bnav-in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:560px}
 .bnav .tab{color:var(--ink-2);opacity:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 10px;font-size:12.5px;border:0;border-top:3px solid transparent;background:none;cursor:pointer;font-weight:600}
 .bnav .tab svg{width:26px;height:26px}
 .bnav .tab.on{color:var(--brand);border-top-color:var(--mop)}
@@ -381,6 +381,42 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 .chip.go{background:var(--wait-bg);color:var(--wait)}
 .coord-help{font-size:12.5px;color:var(--ink-2)}
 .ph.single{aspect-ratio:3/4}
+.cbadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#C0392B;color:#fff;font:800 11px/1 Manrope,Arial,sans-serif;margin-left:6px}
+.snav .tab{position:relative}
+.bnav .tab{position:relative}.bnav .tab .cbadge{position:absolute;top:4px;left:calc(50% + 6px);margin:0}
+.chat{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:grid}
+.chat.mgr{grid-template-columns:290px 1fr;height:calc(100vh - 220px);min-height:440px}
+.chat.staff{height:calc(100vh - 190px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:360px}
+.chat-list{border-right:1px solid var(--line);overflow:auto}
+.chat-th{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.chat-th:hover{background:var(--surface-2)}.chat-th.on{background:var(--surface-2);box-shadow:inset 4px 0 0 var(--brand)}
+.chat-th .dot{width:12px;height:12px;border-radius:50%}
+.th-b{min-width:0;display:grid}.th-b small{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-r{display:grid;justify-items:end;gap:4px}.th-r small{color:var(--ink-2);font-size:11.5px}
+.chat-main{display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.chat-msgs{overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.chat-day{align-self:center;font-size:12px;color:var(--ink-2);background:var(--surface);border-radius:99px;padding:3px 10px;margin:6px 0}
+.msg{max-width:80%;align-self:flex-start;display:grid;gap:2px;justify-items:start}
+.msg.me{align-self:flex-end;justify-items:end}
+.msg-n{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.msg-b{background:var(--surface);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg.me .msg-b{background:var(--brand);color:var(--on-brand);border-color:var(--brand);border-radius:14px 14px 4px 14px}
+.msg-t{font-size:11px;color:var(--ink-2)}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface);align-items:flex-end}
+.chat-form textarea{min-height:44px;max-height:140px;resize:none;flex:1}
+.chat-attach{flex:none;font-size:18px;padding:9px 12px;position:relative}
+.att-chip{display:flex;align-items:center;gap:10px;margin:0 10px;padding:8px 10px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--surface-2);font-size:13px}
+.att-chip img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.att-chip span{display:grid;min-width:0;flex:1}.att-chip b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.att-chip small{color:var(--ink-2)}
+.ph-x{border:0;background:none;color:var(--bad);font-size:16px;cursor:pointer;padding:4px 8px}
+.msg-img{border:0;padding:0;background:none;cursor:zoom-in;display:block}
+.msg-img img{max-width:240px;max-height:260px;border-radius:12px;display:block;border:1px solid var(--line)}
+.msg-file{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none;max-width:280px}
+.msg-file span{display:grid;min-width:0}.msg-file b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msg-file small{color:var(--ink-2);font-size:11.5px}
+.chat-main{grid-template-rows:auto 1fr auto auto!important}
+.chat-empty{display:grid;place-items:center;color:var(--ink-2);padding:20px;text-align:center}
+@media (max-width:899px){.chat.mgr{grid-template-columns:1fr;height:auto}.chat.mgr .chat-list{max-height:210px;border-right:0;border-bottom:1px solid var(--line)}.chat.mgr .chat-main{height:62vh}}
 .trip{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
 .trip.on{border-color:var(--ok);background:var(--ok-bg)}
 .trip-t{display:grid;gap:2px;font-size:13px;min-width:0}
@@ -395,6 +431,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 .tl li.start::before{border-color:#1E8A52}.tl li.end::before{border-color:#C0392B}.tl li.stop::before{border-color:var(--mop);background:var(--mop)}
 .tl b{margin-right:6px}
 .rep.wide{grid-template-columns:minmax(270px,390px) 1fr}
+.mob .rep,.mob .rep.wide{grid-template-columns:1fr}
 .rep-photos.three{grid-template-columns:1fr 1fr 1fr}
 @media (max-width:640px){.rep.wide{grid-template-columns:1fr}}
 .sigpad{width:100%;height:200px;border:2px dashed var(--brand);border-radius:12px;background:#fff;touch-action:none;display:block;cursor:crosshair}
@@ -539,6 +576,7 @@ const ICON = {
   face:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>',
   sign:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 2-3 4-3 2 2 5 2"/><path d="M3 21h18"/></svg>',
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
 };
 const chip = (t, c) => `<span class="chip ${c}">${esc(t)}</span>`;
@@ -657,7 +695,7 @@ function route() {
 /* ---------- screens ---------- */
 function msgScreen(t, p) { return `<div class="auth"><div class="auth-card"><div class="auth-top"><h1>${esc(t)}</h1></div><div class="auth-body"><p class="muted" style="margin:0">${esc(p)}</p></div></div></div>`; }
 function paint(scr) {
-  closeModal(); MAP = null;
+  closeModal(); MAP = null; chatStop();
   const app = $('#app');
   if (scr === 'loading') { app.innerHTML = `<div class="loading"><div><div class="spin"></div>Memuat data…</div></div>`; return; }
   if (scr === 'activate') {
@@ -687,7 +725,7 @@ function paint(scr) {
   }
   const brand = `<div class="brand"><span class="logo">${ICON.logo}</span><div style="min-width:0"><div class="b-title">Kunjungan Lapangan</div><div class="b-sub" id="officeName">${esc(S.settings.officeName || '')}</div></div></div>`;
   if (isMgr()) {
-    const tabs = [['pantau','Pemantauan',ICON.map], ['customer','Customer',ICON.bld], ['timeline','Timeline',ICON.hist], ['laporan','Laporan periode',ICON.doc], ['pengguna','Pengguna',ICON.users]];
+    const tabs = [['pantau','Pemantauan',ICON.map], ['customer','Customer',ICON.bld], ['timeline','Timeline',ICON.hist], ['chat','Chat',ICON.chat], ['laporan','Laporan periode',ICON.doc], ['pengguna','Pengguna',ICON.users]];
     if (S.me === ownerU()) tabs.push(['pengaturan','Pengaturan',ICON.gear]);   // Pengaturan hanya untuk Admin utama
     if (!tabs.some(t => t[0] === S.tab)) S.tab = 'pantau';
     app.innerHTML = `<div class="desk">
@@ -705,11 +743,11 @@ function paint(scr) {
         <div id="toolbar" class="toolbar"></div>
         <div id="tlWrap" class="mapwrap" hidden><div id="tlmap" style="height:440px"></div></div>
         <div id="mapWrap" class="mapwrap" hidden><div id="map"></div>
-          <div class="map-legend"><span><i style="background:#1E8A52"></i>Check-in di lokasi</span><span><i style="background:#C0392B"></i>Check-in di luar radius</span><span><i style="background:#D97706"></i>Sedang berkunjung</span><span><i style="background:#6D4ACF"></i>Check-out</span><span><i style="background:#5B6B82"></i>Customer belum ada titik</span><span><i style="background:transparent;border:2px solid #5B6B82"></i>Radius customer</span></div></div>
+          <div class="map-legend"></div></div>
         <div id="content"></div>
       </div></main></div></div>`;
   } else {
-    const tabs = [['kunjungan','Kunjungan',ICON.pin], ['riwayat','Riwayat',ICON.hist], ['akun','Akun',ICON.user]];
+    const tabs = [['kunjungan','Kunjungan',ICON.pin], ['riwayat','Riwayat',ICON.hist], ['chat','Chat',ICON.chat], ['akun','Akun',ICON.user]];
     if (!tabs.some(t => t[0] === S.tab)) S.tab = 'kunjungan';
     app.innerHTML = `<div class="mob">
       <header class="mob-top">${brand}<div class="who" style="text-align:right"><div class="who-name" id="whoName"></div><div class="who-role">Petugas</div></div></header>
@@ -717,12 +755,12 @@ function paint(scr) {
       <nav class="bnav" role="tablist"><div class="bnav-in">${tabs.map(([k, l, ic]) => `<button class="tab" role="tab" data-act="tab" data-tab="${k}">${ic}<span>${l}</span></button>`).join('')}</div></nav>
     </div>`;
   }
-  subActive(); subVisits(); setTimeout(tripResume, 500);
+  subActive(); subVisits(); setTimeout(tripResume, 500); chatStart();
   updateHeader();
   setTab(S.tab);
 }
 function updateHeader() { const n = $('#whoName'); if (n) n.textContent = me().name || ''; }
-const TITLES = { timeline:['Timeline perjalanan','Rute dan urutan kegiatan petugas dalam satu hari, seperti Timeline Google Maps.'], pantau:['Pemantauan kunjungan','Posisi check-in dan check-out petugas, foto bukti, dan waktu server.'], customer:['Customer','Daftar customer beserta titik lokasi dan radius absen.'], laporan:['Laporan periode','Susun laporan dari data sistem untuk rentang tanggal tertentu, lalu cetak sebagai PDF untuk persetujuan atasan.'], pengguna:['Pengguna','Akun manager dan petugas lapangan.'], pengaturan:['Pengaturan','Identitas perusahaan dan radius default.'] };
+const TITLES = { chat:['Chat petugas','Percakapan dengan petugas lapangan. Semua manager dapat membaca dan membalas.'], timeline:['Timeline perjalanan','Rute dan urutan kegiatan petugas dalam satu hari, seperti Timeline Google Maps.'], pantau:['Pemantauan kunjungan','Posisi check-in dan check-out petugas, foto bukti, dan waktu server.'], customer:['Customer','Daftar customer beserta titik lokasi dan radius absen.'], laporan:['Laporan periode','Susun laporan dari data sistem untuk rentang tanggal tertentu, lalu cetak sebagai PDF untuk persetujuan atasan.'], pengguna:['Pengguna','Akun manager dan petugas lapangan.'], pengaturan:['Pengaturan','Identitas perusahaan dan radius default.'] };
 function setTab(t) {
   S.tab = t;
   document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
@@ -730,6 +768,7 @@ function setTab(t) {
   const pt = $('#pageTitle'); if (pt && TITLES[t]) { pt.textContent = TITLES[t][0]; $('#pageSub').textContent = TITLES[t][1]; }
   const mw = $('#mapWrap'); if (mw) mw.hidden = t !== 'pantau';
   const tw = $('#tlWrap'); if (tw) tw.hidden = t !== 'timeline';
+  if (t === 'chat' && isMgr() && !CH.cur) { const r = threadRows().find(x => unreadMine(x.t)) ; if (r) { CH.cur = r.s.u; chatSubMsgs(r.s.u); } }
   if (t === 'timeline') { tlSub(); TL.fit = true; setTimeout(tlDraw, 40); }
   renderToolbar(); renderContent();
   if (t === 'pantau') { mapFit = true; setTimeout(updateMap, 30); }
@@ -752,6 +791,8 @@ function renderContent() {
   if (ae && c.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) { S.pending = true; return; }
   S.pending = false;
   c.innerHTML = (VIEWS[S.tab] || (() => ''))();
+  if (S.tab === 'chat') setTimeout(chatAfterRender, 0);
+  if (typeof chatBadge === 'function') chatBadge();
   if (['kunjungan', 'riwayat', 'pantau'].includes(S.tab)) loadMedia(shownVisits());
 }
 document.addEventListener('focusout', () => setTimeout(() => { if (S.pending) renderContent(); }, 60));
@@ -833,6 +874,7 @@ function visitCard(v, mgr) {
         <dt>Check-in</dt><dd>${ptLine(v.in)}</dd>
         <dt>Check-out</dt><dd>${v.out ? ptLine(v.out) : '<span class="muted">Belum check-out</span>'}</dd>
         <dt>Durasi</dt><dd>${fmtDur(dur)}${tout ? '' : ' <span class="muted">(berjalan)</span>'}</dd>
+        <dt>Jarak</dt><dd>${legTxt(v)}</dd>
         <dt>Keperluan</dt><dd>${esc(v.purpose || '–')}</dd>
         ${v.note ? `<dt>Catatan</dt><dd>${esc(v.note)}</dd>` : ''}
         ${v.out?.result ? `<dt>Hasil</dt><dd>${esc(v.out.result)}</dd>` : ''}
@@ -868,9 +910,10 @@ const VIEWS = {
         <button class="btn cta" data-act="checkin">${ICON.pin}Check-in di lokasi customer</button>
       </section>`;
     }
-    if (!S.visLoaded) return tripCard() + top + loadingBlock();
+    const tc = S.settings.tripMode || TRIP.active ? tripCard() : '';
+    if (!S.visLoaded) return tc + top + loadingBlock();
     const mine = S.visits.filter(v => v.username === S.me && !S.active.some(a => a.id === v.id));
-    top = tripCard() + top;
+    top = tc + top;
     return top + (mine.length ? `<h2 class="sec-title">Kunjungan hari ini (${mine.length})</h2><div class="reps">${mine.map(v => visitCard(v, false)).join('')}</div>`
       : `<p class="muted" style="text-align:center">${S.active.length ? '' : 'Belum ada kunjungan hari ini.'}</p>`);
   },
@@ -898,9 +941,10 @@ const VIEWS = {
       <div class="stat wait"><b>${cnt(v => v.status !== 'selesai')}</b><span>Sedang berkunjung</span></div>
       <div class="stat ok"><b>${cnt(v => v.status === 'selesai')}</b><span>Selesai</span></div>
       <div class="stat bad"><b>${cnt(v => v.in?.inside === false)}</b><span>Di luar radius</span></div>
-      <div class="stat"><b>${new Set(vs.map(v => v.username)).size}</b><span>Petugas aktif</span></div></div>`;
+      <div class="stat"><b>${new Set(vs.map(v => v.username)).size}</b><span>Petugas aktif</span></div>
+      <div class="stat"><b>${fmtKm([...new Set(vs.map(v => v.username))].reduce((a, u) => a + dayKm(u, vs), 0))}</b><span>Total jarak (garis lurus)</span></div></div>`;
     if (!vs.length) return stats + `<div class="empty"><h3>Belum ada kunjungan</h3><p>Check-in petugas untuk ${esc(fmtDate(S.date))} akan muncul di sini dan di peta secara langsung.</p></div>`;
-    return stats + `<div class="reps">${vs.map(v => visitCard(v, true)).join('')}</div>`;
+    return stats + lastPosHTML(vs) + `<div class="reps">${vs.map(v => visitCard(v, true)).join('')}</div>`;
   },
   customer() {
     if (!S.customers.length) return `<div class="empty"><h3>Belum ada customer</h3><p>Tambahkan customer beserta titik lokasinya agar sistem bisa memeriksa apakah petugas benar-benar check-in di lokasi.</p><button class="btn primary" data-act="custForm">${ICON.plus}Tambah customer</button></div>`;
@@ -916,6 +960,7 @@ const VIEWS = {
     <p class="muted" style="font-size:13px;margin-top:12px">Customer tanpa titik lokasi tetap bisa dikunjungi. Setelah petugas check-in di sana, tekan <b>Jadikan titik lokasi customer</b> pada kartu kunjungannya di menu Pemantauan.</p>`;
   },
   timeline() { return tlView(); },
+  chat() { return chatView(); },
   laporan() {
     const r = S.rp;
     return `<div class="card" style="max-width:720px">
@@ -953,13 +998,57 @@ const VIEWS = {
         <div class="field"><label for="st-office">Nama perusahaan</label><input id="st-office" type="text" name="office" value="${esc(S.settings.officeName || '')}" required></div>
         <div class="field"><label for="st-addr">Alamat kantor (opsional)</label><input id="st-addr" type="text" name="address" value="${esc(S.settings.address || '')}"></div>
         <div class="field"><label for="st-rad">Radius absen default (meter)</label><input id="st-rad" type="text" inputmode="numeric" name="radius" value="${defRadius()}"><small>Check-in lebih jauh dari radius ini akan ditandai "Di luar radius". Bisa diatur berbeda per customer.</small></div>
+        <label class="checkrow" style="padding-left:0"><input type="checkbox" name="tripMode" ${S.settings.tripMode ? 'checked' : ''}><span><b>Aktifkan Mode perjalanan</b> (rekam rute GPS terus-menerus). Lebih boros baterai HP petugas. Jika mati, Timeline tetap tersusun dari titik check-in dan check-out.</span></label>
         <button class="btn primary" type="submit">Simpan</button>
       </form></div>
       <div class="card" style="max-width:560px;margin-top:14px"><h3>Tentang data lokasi</h3>
       <p class="loc">Posisi petugas dicatat saat <b>check-in</b> dan <b>check-out</b>, lengkap dengan akurasi GPS dan jarak ke titik customer. Waktu yang dipakai adalah <b>waktu server</b>, sehingga tidak bisa diakali dengan mengubah jam HP. Foto bukti diberi cap waktu dan koordinat secara otomatis.</p></div>${archiveCard()}`;
   }
 };
+function lastPosHTML(vs) {
+  const byU = {};
+  vs.forEach(v => [['in', 'Check-in'], ['out', 'Check-out']].forEach(([k, l]) => { const p = v[k]; if (!p || typeof p.lat !== 'number') return; const t = ptTime(p);
+    if (!byU[v.username] || t > byU[v.username].t) byU[v.username] = { t, p, l, v }; }));
+  const staff = staffList().filter(s => s.active !== false && (!S.staffFilter || s.u === S.staffFilter));
+  if (!staff.length) return '';
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 0) return 'baru saja'; return m < 60 ? `${m} mnt lalu` : `${Math.floor(m / 60)} jam ${m % 60} mnt lalu`; };
+  return `<h2 class="sec-title" style="margin-top:0">Posisi terakhir petugas${S.date === today() ? '' : ' (' + esc(fmtDate(S.date)) + ')'}</h2>
+    <div class="tbl-wrap" style="margin-bottom:20px"><table class="tbl"><thead><tr><th>Petugas</th><th>Posisi terakhir</th><th>Waktu</th><th>Jarak hari ini</th><th></th></tr></thead><tbody>
+    ${staff.map(s => { const x = byU[s.u];
+      return x ? `<tr><td><b style="color:${staffColor(s.u)}">●</b> <b>${esc(s.name)}</b></td><td>${x.l} di <b>${esc(x.v.customerName)}</b>${x.v.status !== 'selesai' ? ' ' + chip('Masih di lokasi', 'go') : ''}</td>
+        <td>${fmtTime(x.t)}${S.date === today() ? ` <span class="muted">(${ago(x.t)})</span>` : ''}</td><td>±${fmtKm(dayKm(s.u, vs))}</td>
+        <td style="white-space:nowrap"><a href="${gmaps(x.p.lat, x.p.lng)}" target="_blank" rel="noopener">Google Maps</a> · <a href="#" data-act="goto" data-id="${esc(x.v.id)}">detail</a></td></tr>`
+        : `<tr><td><b>${esc(s.name)}</b></td><td class="muted">Belum ada check-in</td><td>–</td><td>–</td><td></td></tr>`; }).join('')}
+    </tbody></table></div>`;
+}
 const filteredVisits = () => S.visits.filter(v => !S.staffFilter || v.username === S.staffFilter);
+
+/* ---------- warna per petugas & jarak tempuh ---------- */
+const STAFF_COLORS = ['#2563EB', '#16A34A', '#EA580C', '#9333EA', '#DB2777', '#0891B2', '#CA8A04', '#4F46E5', '#0D9488', '#92400E'];
+function staffColor(u) {
+  const order = Object.entries(S.accounts).filter(([, a]) => a.role === 'staff')
+    .sort((x, y) => (x[1].createdAt || '').localeCompare(y[1].createdAt || '') || x[0].localeCompare(y[0])).map(e => e[0]);
+  const i = order.indexOf(u); return STAFF_COLORS[(i < 0 ? order.length : i) % STAFF_COLORS.length];
+}
+function staffPin(color, txt, opt) {
+  opt = opt || {};
+  return L.divIcon({ className: '', html: `<div class="pin" style="background:${color};${opt.bad ? 'border-color:#C0392B;border-width:4px;' : ''}${opt.out ? 'opacity:.6;' : ''}"><b>${esc(txt)}</b></div>`, iconSize: [32, 32], iconAnchor: [16, 32], popupAnchor: [0, -30] });
+}
+const fmtKm = km => `${String(Math.round(km * 10) / 10).replace('.', ',')} km`;
+// jarak garis lurus dari titik terakhir petugas sebelumnya (hari yang sama) ke check-in kunjungan ini
+function legOf(v, list) {
+  if (v.in && typeof v.in.legKm === 'number') return { km: v.in.legKm, from: v.in.legFrom || null, first: !v.in.legFrom && v.in.legKm === 0 };
+  const t = ptTime(v.in); if (!t || typeof v.in?.lat !== 'number') return null;
+  let prev = null, pt = 0;
+  (list || S.visits).forEach(o => {
+    if (o.id === v.id || o.username !== v.username || o.date !== v.date) return;
+    for (const k of ['out', 'in']) { const p = o[k]; if (!p || typeof p.lat !== 'number') continue; const tt = +ptTime(p); if (tt < +t && tt > pt) { pt = tt; prev = { p, name: o.customerName }; } }
+  });
+  if (!prev) return { km: 0, from: null, first: true };
+  return { km: Math.round(haversine(prev.p, v.in) / 100) / 10, from: prev.name, first: false };
+}
+const legTxt = v => { const l = legOf(v); return !l ? '–' : l.first ? 'Kunjungan pertama hari ini' : `±${fmtKm(l.km)} dari ${esc(l.from || 'lokasi sebelumnya')} <span class="muted">(garis lurus)</span>`; };
+const dayKm = (u, list) => (list || S.visits).filter(v => v.username === u).reduce((a, v) => a + ((legOf(v, list) || {}).km || 0), 0);
 
 /* ---------- monitoring map ---------- */
 let MAP = null, MAPL = null, mapFit = true;
@@ -975,15 +1064,21 @@ function updateMap() {
   S.customers.filter(c => c.active !== false && hasLoc(c)).forEach(c => {
     L.circle([c.lat, c.lng], { radius: c.radius || defRadius(), color: '#5B6B82', weight: 1.5, fillOpacity: .07 }).addTo(MAPL).bindTooltip(c.name);
   });
+  const byU = {};
   filteredVisits().forEach(v => {
+    const col = staffColor(v.username);
     for (const k of ['in', 'out']) {
       const p = v[k]; if (!p || typeof p.lat !== 'number') continue;
-      const cls = k === 'out' ? 'out' : v.status !== 'selesai' ? 'go' : p.inside === false ? 'bad' : p.inside === true ? 'ok' : 'unk';
-      L.marker([p.lat, p.lng], { icon: pinIcon(cls, initials(v.staffName)) }).addTo(MAPL)
-        .bindPopup(`<b>${esc(v.customerName)}</b><br>${esc(v.staffName)}<br>${k === 'in' ? 'Check-in' : 'Check-out'} ${fmtTimeS(ptTime(p))}<br>Akurasi ±${p.acc} m${p.dist != null ? `, ${fmtDist(p.dist)} dari customer` : ''}<br><a href="#" data-act="goto" data-id="${esc(v.id)}">Lihat detail</a>`);
+      (byU[v.username] = byU[v.username] || { name: v.staffName, col, seq: [] }).seq.push({ t: +ptTime(p), ll: [p.lat, p.lng] });
+      L.marker([p.lat, p.lng], { icon: staffPin(col, k === 'out' ? '✓' : initials(v.staffName), { bad: p.inside === false, out: k === 'out' }) }).addTo(MAPL)
+        .bindPopup(`<b>${esc(v.customerName)}</b><br><span style="color:${col};font-weight:700">● ${esc(v.staffName)}</span><br>${k === 'in' ? 'Check-in' : 'Check-out'} ${fmtTimeS(ptTime(p))}<br>Akurasi ±${p.acc} m${p.dist != null ? `, ${fmtDist(p.dist)} dari customer` : ''}<br><a href="#" data-act="goto" data-id="${esc(v.id)}">Lihat detail</a>`);
       pts.push([p.lat, p.lng]);
     }
   });
+  Object.values(byU).forEach(x => { const ll = x.seq.sort((a, b) => a.t - b.t).map(q => q.ll); if (ll.length > 1) L.polyline(ll, { color: x.col, weight: 3, opacity: .85, dashArray: '8 8' }).addTo(MAPL); });
+  const lg = document.querySelector('#mapWrap .map-legend');
+  if (lg) lg.innerHTML = Object.entries(byU).map(([u, x]) => `<span><i style="background:${x.col}"></i><b>${esc(x.name)}</b> ±${fmtKm(dayKm(u, filteredVisits()))}</span>`).join('')
+    + '<span>Pin berinisial = check-in, pin pudar ✓ = check-out, tepi merah = di luar radius, garis putus-putus = urutan perpindahan</span>';
   if (mapFit && pts.length) { MAP.fitBounds(pts, { padding: [40, 40], maxZoom: 16 }); mapFit = false; }
   setTimeout(() => MAP && MAP.invalidateSize(), 60);
 }
@@ -1276,7 +1371,7 @@ const FORMS = {
         wb.set(ref, {
           date: dstr(now), username: S.me, staffName: me().name, customerId: cust ? cust.id : newCust ? newCust.id : null, customerName: name, customerAddress: addr,
           purpose: fd.get('purpose') || '', note: (fd.get('note') || '').trim(), status: 'berlangsung', media: true,
-          in: { device: now.toISOString(), server: SERVER(), ...gpsMeta, dist, radius: r, inside: r == null ? null : dist <= r, hasPhoto: true, hasSelfie: true, photoAge: G.ages.loc ?? null, selfieAge: G.ages.selfie ?? null },
+          in: { device: now.toISOString(), server: SERVER(), ...gpsMeta, dist, radius: r, ...(() => { const l = legOf({ id: '__new', username: S.me, date: dstr(now), in: { lat: fx.lat, lng: fx.lng, device: now.toISOString() } }, [...S.visits, ...S.active].filter(x => x.username === S.me && x.date === dstr(now))); return { legKm: l ? l.km : 0, legFrom: l && l.from ? l.from : null }; })(), inside: r == null ? null : dist <= r, hasPhoto: true, hasSelfie: true, photoAge: G.ages.loc ?? null, selfieAge: G.ages.selfie ?? null },
           out: null
         });
         const ok = await saveSoon(wb.commit());
@@ -1363,7 +1458,7 @@ const FORMS = {
     const v = Object.fromEntries(new FormData(f)); const r = Math.round(+v.radius);
     if (!(r >= 10 && r <= 5000)) return toast('Radius harus antara 10 dan 5000 meter.', 'bad');
     busy(f, true);
-    try { await S.db.doc(C.set).set({ ...S.settings, officeName: v.office.trim(), address: v.address.trim(), radius: r }); toast('Pengaturan disimpan.'); }
+    try { await S.db.doc(C.set).set({ ...S.settings, officeName: v.office.trim(), address: v.address.trim(), radius: r, tripMode: v.tripMode === 'on' }); toast('Pengaturan disimpan.'); }
     catch (e) { toast(errMsg(e), 'bad'); }
     busy(f, false);
   },
@@ -1515,9 +1610,9 @@ function reportHTML() {
       <div class="rpt-meta"><b>Tanggal</b><span>${esc(fmtDate(S.date))}</span><b>Petugas</b><span>${staff ? esc(nameOf(staff)) : 'Semua petugas'}</span><b>Dicetak</b><span>${esc(fmtStamp(new Date()))}</span></div></div>
     <div class="rpt-sum"><div><b>${vs.length}</b><span>Total kunjungan</span></div><div><b>${done.length}</b><span>Selesai (check-out)</span></div><div><b>${vs.length - done.length}</b><span>Belum check-out</span></div><div><b>${out.length}</b><span>Check-in di luar radius</span></div></div>
     <h2>Rincian kunjungan</h2>
-    ${vs.length ? `<table><thead><tr><th>No</th><th>Customer</th>${staff ? '' : '<th>Petugas</th>'}<th>Check-in</th><th>Check-out</th><th>Durasi</th><th>Status lokasi</th><th>Keperluan / hasil</th></tr></thead><tbody>
+    ${vs.length ? `<table><thead><tr><th>No</th><th>Customer</th>${staff ? '' : '<th>Petugas</th>'}<th>Check-in</th><th>Check-out</th><th>Durasi</th><th>Jarak dari lokasi sebelumnya</th><th>Status lokasi</th><th>Keperluan / hasil</th></tr></thead><tbody>
       ${vs.map((v, i) => { const ti = ptTime(v.in), to = v.out ? ptTime(v.out) : null; return `<tr><td>${i + 1}</td><td><b>${esc(v.customerName)}</b>${v.customerAddress ? '<br>' + esc(v.customerAddress) : ''}</td>${staff ? '' : `<td>${esc(v.staffName)}</td>`}
-        <td>${ptCell(v.in)}</td><td>${ptCell(v.out)}</td><td>${to ? fmtDur(to - ti) : '–'}</td>
+        <td>${ptCell(v.in)}</td><td>${ptCell(v.out)}</td><td>${to ? fmtDur(to - ti) : '–'}</td><td>${(() => { const l = legOf(v); return !l ? '–' : l.first ? 'Pertama' : '±' + fmtKm(l.km); })()}</td>
         <td class="${v.in.inside === false ? 'bad' : v.in.inside ? 'ok' : ''}">${v.in.inside === false ? 'Di luar radius' : v.in.inside ? 'Di lokasi' : 'Titik customer belum ada'}</td>
         <td>${esc(v.purpose || '')}${v.note ? '<br>Catatan: ' + esc(v.note) : ''}${v.out?.result ? '<br>Hasil: ' + esc(v.out.result) : ''}${v.out ? ((media(v) || {}).signature ? `<br>PIC: ${esc(v.out.picName || '')}<img class="sg" src="${esc(media(v).signature)}" alt="TTD">` : v.out.noSign ? `<br>Tanpa TTD PIC: ${esc(v.out.noSign)}` : '') : ''}${isMgr() ? flagsOf(v).map(t => `<div class="fl">⚠ ${esc(t)}</div>`).join('') : ''}</td></tr>`; }).join('')}</tbody></table>` : '<p>Tidak ada kunjungan pada tanggal ini.</p>'}
     ${vs.length ? `<h2>Foto bukti</h2><div class="rpt-photos">${vs.map(v => `<figure><div class="pair">
@@ -1541,10 +1636,10 @@ function exportCSV() {
   const vs = reportVisits(); if (!vs.length) return toast('Tidak ada data untuk diunduh.', 'bad');
   const q = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
   const num = x => x == null ? '' : String(x).replace('.', ',');
-  const head = ['Tanggal','Petugas','Customer','Alamat','Keperluan','Catatan','Jam check-in','Lat check-in','Lng check-in','Akurasi check-in (m)','Jarak check-in (m)','Status lokasi','Jam check-out','Lat check-out','Lng check-out','Akurasi check-out (m)','Jarak check-out (m)','Durasi (menit)','Hasil kunjungan','Nama PIC','Tanda tangan PIC','Selfie','Peringatan','Peta check-in'];
+  const head = ['Tanggal','Petugas','Customer','Alamat','Keperluan','Catatan','Jam check-in','Lat check-in','Lng check-in','Akurasi check-in (m)','Jarak check-in (m)','Status lokasi','Jam check-out','Lat check-out','Lng check-out','Akurasi check-out (m)','Jarak check-out (m)','Durasi (menit)','Jarak dari lokasi sebelumnya (km, garis lurus)','Hasil kunjungan','Nama PIC','Tanda tangan PIC','Selfie','Peringatan','Peta check-in'];
   const rows = vs.map(v => { const ti = ptTime(v.in), to = v.out ? ptTime(v.out) : null, o = v.out || {};
     return [v.date, v.staffName, v.customerName, v.customerAddress, v.purpose, v.note, fmtTimeS(ti), num(v.in.lat), num(v.in.lng), v.in.acc, v.in.dist ?? '', v.in.inside === false ? 'Di luar radius' : v.in.inside ? 'Di lokasi' : 'Titik customer belum ada',
-      to ? fmtTimeS(to) : '', num(o.lat), num(o.lng), o.acc ?? '', o.dist ?? '', to ? Math.round((to - ti) / 60000) : '', o.result || '', o.picName || '', v.out ? ((o.signature || o.hasSignature) ? 'Ada' : 'Tidak ada: ' + (o.noSign || '')) : '', (v.in.selfie || v.in.hasSelfie) ? 'Ada' : 'Tidak ada', flagsOf(v).join(' | '), gmaps(v.in.lat, v.in.lng)].map(q).join(';'); });
+      to ? fmtTimeS(to) : '', num(o.lat), num(o.lng), o.acc ?? '', o.dist ?? '', to ? Math.round((to - ti) / 60000) : '', num((legOf(v, vs) || {}).km ?? ''), o.result || '', o.picName || '', v.out ? ((o.signature || o.hasSignature) ? 'Ada' : 'Tidak ada: ' + (o.noSign || '')) : '', (v.in.selfie || v.in.hasSelfie) ? 'Ada' : 'Tidak ada', flagsOf(v).join(' | '), gmaps(v.in.lat, v.in.lng)].map(q).join(';'); });
   download(`kunjungan-${S.date}${S.staffFilter ? '-' + S.staffFilter : ''}.csv`, '\ufeff' + [head.map(q).join(';'), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
   toast('File CSV diunduh. Buka dengan Excel.');
 }
@@ -1598,22 +1693,22 @@ function periodHTML(P) {
     const ds = dn.map(v => ptTime(v.out) - ptTime(v.in)).filter(x => x > 0);
     return { name: a[0].staffName, n: a.length, done: dn.length, cust: new Set(a.map(v => v.customerId || v.customerName.toLowerCase())).size,
       inside: pct(wl.filter(v => v.in.inside).length, wl.length), sign: pct(dn.filter(v => v.out?.hasSignature || v.out?.signature).length, dn.length),
-      dur: ds.length ? fmtDur(ds.reduce((x, y) => x + y, 0) / ds.length) : '–', fl: a.filter(v => flagsOf(v, vs).length).length }; }).sort((a, b) => b.n - a.n);
+      dur: ds.length ? fmtDur(ds.reduce((x, y) => x + y, 0) / ds.length) : '–', km: a.reduce((t, v) => t + ((legOf(v, vs) || {}).km || 0), 0), fl: a.filter(v => flagsOf(v, vs).length).length }; }).sort((a, b) => b.n - a.n);
   // per customer
   const cm = {}; vs.forEach(v => { const k = v.customerId || v.customerName.toLowerCase(); (cm[k] = cm[k] || { name: v.customerName, n: 0, staff: new Set(), last: '' }); cm[k].n++; cm[k].staff.add(v.staffName); if (v.date > cm[k].last) cm[k].last = v.date; });
   const byCust = Object.values(cm).sort((a, b) => b.n - a.n);
   const pm = {}; vs.forEach(v => { pm[v.purpose || 'Lainnya'] = (pm[v.purpose || 'Lainnya'] || 0) + 1; });
-  const kpi = [[vs.length, 'Total kunjungan'], [custSet.size, 'Customer dikunjungi'], [staffSet.size, 'Petugas aktif'], [avgDur ? fmtDur(avgDur) : '–', 'Rata-rata durasi'],
+  const kpi = [[vs.length, 'Total kunjungan'], [custSet.size, 'Customer dikunjungi'], [staffSet.size, 'Petugas aktif'], [avgDur ? fmtDur(avgDur) : '–', 'Rata-rata durasi'], ['±' + fmtKm(vs.reduce((t, v) => t + ((legOf(v, vs) || {}).km || 0), 0)), 'Total jarak (garis lurus)'],
     [pct(inside.length, withLoc.length), 'Check-in di lokasi'], [pct(signed.length, done.length), 'Bertanda tangan PIC'], [pct(done.length, vs.length), 'Selesai (check-out)'], [flagged.length, 'Kunjungan berperingatan']];
   return `<div class="rpt">
     <div class="rpt-h"><div><h1>Laporan Kunjungan Lapangan</h1><p>${esc(S.settings.officeName || '')}${S.settings.address ? '<br>' + esc(S.settings.address) : ''}</p></div>
       <div class="rpt-meta"><b>Periode</b><span>${esc(fmtShort(P.from))} s.d. ${esc(fmtShort(P.to))}</span><b>Petugas</b><span>${P.staff ? esc(nameOf(P.staff)) : 'Semua petugas'}</span>${P.boss ? `<b>Kepada</b><span>${esc(P.boss)}</span>` : ''}<b>Disusun oleh</b><span>${esc(me().name)}</span><b>Tanggal susun</b><span>${esc(fmtStamp(P.made))}</span></div></div>
     <h2>Ringkasan</h2>
-    <div class="rpt-sum" style="grid-template-columns:repeat(4,1fr)">${kpi.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="rpt-sum" style="grid-template-columns:repeat(3,1fr)">${kpi.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div>
     <h2>Jumlah kunjungan ${weekly ? 'per minggu' : 'per hari'}</h2>${chart}
     <h2>Kinerja per petugas</h2>
-    ${byStaff.length ? `<table><thead><tr><th>Petugas</th><th>Kunjungan</th><th>Selesai</th><th>Customer</th><th>Check-in di lokasi</th><th>TTD PIC</th><th>Rata-rata durasi</th><th>Berperingatan</th></tr></thead><tbody>
-      ${byStaff.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${x.n}</td><td>${x.done}</td><td>${x.cust}</td><td>${x.inside}</td><td>${x.sign}</td><td>${x.dur}</td><td class="${x.fl ? 'bad' : ''}">${x.fl}</td></tr>`).join('')}</tbody></table>` : '<p>Tidak ada kunjungan pada periode ini.</p>'}
+    ${byStaff.length ? `<table><thead><tr><th>Petugas</th><th>Kunjungan</th><th>Selesai</th><th>Customer</th><th>Check-in di lokasi</th><th>TTD PIC</th><th>Rata-rata durasi</th><th>Total jarak</th><th>Berperingatan</th></tr></thead><tbody>
+      ${byStaff.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${x.n}</td><td>${x.done}</td><td>${x.cust}</td><td>${x.inside}</td><td>${x.sign}</td><td>${x.dur}</td><td>±${fmtKm(x.km)}</td><td class="${x.fl ? 'bad' : ''}">${x.fl}</td></tr>`).join('')}</tbody></table>` : '<p>Tidak ada kunjungan pada periode ini.</p>'}
     ${byCust.length ? `<h2>Rekap per customer</h2><table><thead><tr><th>Customer</th><th>Kunjungan</th><th>Petugas</th><th>Terakhir dikunjungi</th></tr></thead><tbody>
       ${byCust.slice(0, 25).map(c => `<tr><td>${esc(c.name)}</td><td>${c.n}</td><td>${esc([...c.staff].join(', '))}</td><td>${esc(fmtShort(c.last))}</td></tr>`).join('')}</tbody></table>${byCust.length > 25 ? `<p style="font-size:11px;color:#666">Menampilkan 25 dari ${byCust.length} customer dengan kunjungan terbanyak.</p>` : ''}` : ''}
     ${vs.length ? `<h2>Keperluan kunjungan</h2><table><thead><tr><th>Keperluan</th><th>Jumlah</th><th>Porsi</th></tr></thead><tbody>${Object.entries(pm).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td>${n}</td><td>${pct(n, vs.length)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -1711,18 +1806,19 @@ function tlBuild() {
   const pts = ((TL.data && TL.data.points) || []).slice().sort((a, b) => a.t.localeCompare(b.t));
   const vis = S.visits.filter(v => v.username === S.tlStaff).slice().sort((a, b) => ptTime(a.in) - ptTime(b.in));
   const seg = [], T = x => new Date(x).getTime();
-  const travel = (from, to) => {
-    const ps = pts.filter(p => T(p.t) >= from && T(p.t) <= to); let km = 0, gap = 0;
+  const travel = (from, to, p1, p2) => {
+    const ps = pts.filter(p => T(p.t) >= from && T(p.t) <= to); let km = 0, gap = 0, straight = false;
     for (let i = 1; i < ps.length; i++) { km += haversine(ps[i - 1], ps[i]); const g = T(ps[i].t) - T(ps[i - 1].t); if (g > 10 * 60000) gap += g; }
-    if (to - from >= 60000 || ps.length) seg.push({ type: 'move', from, to, km, gap, n: ps.length });
+    if (ps.length < 2 && p1 && p2 && typeof p1.lat === 'number' && typeof p2.lat === 'number') { km = haversine(p1, p2); straight = true; gap = 0; }
+    if (to - from >= 60000 || ps.length) seg.push({ type: 'move', from, to, km, gap, n: ps.length, straight });
   };
   const first = Math.min(pts.length ? T(pts[0].t) : Infinity, vis.length ? +ptTime(vis[0].in) : Infinity);
   if (first === Infinity) return { seg, pts, vis, start: null, end: null };
-  let cur = first;
+  let cur = first, prev = null;
   vis.forEach(v => {
     const a = +ptTime(v.in), b = v.out ? +ptTime(v.out) : Date.now();
-    if (a > cur) travel(cur, a);
-    seg.push({ type: 'stop', from: a, to: b, v, open: !v.out }); cur = Math.max(cur, b);
+    if (a > cur) travel(cur, a, prev, v.in);
+    seg.push({ type: 'stop', from: a, to: b, v, open: !v.out }); cur = Math.max(cur, b); prev = v.out || v.in;
   });
   const lastPt = pts.length ? T(pts[pts.length - 1].t) : cur;
   if (lastPt > cur) travel(cur, lastPt);
@@ -1737,19 +1833,19 @@ function tlView() {
   if (!B.start) return `<div class="empty"><h3>Belum ada data perjalanan</h3><p>${esc(nameOf(S.tlStaff))} belum merekam perjalanan atau check-in pada ${esc(fmtDate(S.date))}.</p></div>`;
   const tm = x => fmtTime(new Date(x));
   return `<div class="stats">
-      <div class="stat"><b>${fmtDist(km)}</b><span>Jarak tempuh terekam</span></div>
+      <div class="stat"><b>${fmtDist(km)}</b><span>${B.pts.length > 1 ? 'Jarak tempuh terekam' : 'Jarak antar lokasi (garis lurus)'}</span></div>
       <div class="stat"><b>${fmtDur(mv)}</b><span>Waktu perjalanan</span></div>
       <div class="stat ok"><b>${fmtDur(st)}</b><span>Waktu di lokasi customer</span></div>
       <div class="stat"><b>${stops.length}</b><span>Kunjungan</span></div>
-      <div class="stat ${gaps ? 'bad' : ''}"><b>${gaps ? fmtDur(gaps) : '0'}</b><span>Rute tidak terekam</span></div></div>
+      ${B.pts.length ? `<div class="stat ${gaps ? 'bad' : ''}"><b>${gaps ? fmtDur(gaps) : '0'}</b><span>Rute tidak terekam</span></div>` : ''}</div>
     <ol class="tl">
-      <li class="tl-dot start"><b>${tm(B.start)}</b> Mulai${TL.data.startedAt ? ' perjalanan' : ''}</li>
+      <li class="tl-dot start"><b>${tm(B.start)}</b> ${B.pts.length ? 'Mulai perjalanan' : 'Check-in pertama'}</li>
       ${B.seg.map(s => s.type === 'move'
-        ? `<li class="tl-move"><b>${tm(s.from)}–${tm(s.to)}</b> Perjalanan, ${fmtDist(s.km)}, ${fmtDur(s.to - s.from)}${s.n ? '' : ' <span class="muted">(rute tidak terekam)</span>'}${s.gap ? ` <span class="chip bad">data terputus ${fmtDur(s.gap)}</span>` : ''}</li>`
+        ? `<li class="tl-move"><b>${tm(s.from)}–${tm(s.to)}</b> ${s.straight ? `Pindah lokasi, ±${fmtDist(s.km)} garis lurus` : `Perjalanan, ${fmtDist(s.km)}`}, ${fmtDur(s.to - s.from)}${!s.n && !s.straight ? ' <span class="muted">(rute tidak terekam)</span>' : ''}${s.gap ? ` <span class="chip bad">data terputus ${fmtDur(s.gap)}</span>` : ''}</li>`
         : `<li class="tl-dot stop"><b>${tm(s.from)}–${s.open ? 'sekarang' : tm(s.to)}</b> ${esc(s.v.customerName)} <span class="muted">(${fmtDur(s.to - s.from)})</span> ${locChip(s.v.in)} <a href="#" data-act="goVisit" data-id="${esc(s.v.id)}">detail</a></li>`).join('')}
-      <li class="tl-dot end"><b>${tm(B.end)}</b> ${TL.data.active ? 'Posisi terakhir (masih merekam)' : 'Selesai'}</li>
+      <li class="tl-dot end"><b>${tm(B.end)}</b> ${TL.data.active ? 'Posisi terakhir (masih merekam)' : B.pts.length ? 'Selesai' : 'Aktivitas terakhir'}</li>
     </ol>
-    <p class="muted" style="font-size:13px">Rute hanya terekam selama aplikasi petugas terbuka. Bagian "data terputus" berarti aplikasi ditutup atau layar mati lebih dari 10 menit.</p>`;
+    <p class="muted" style="font-size:13px">${B.pts.length ? 'Rute hanya terekam selama aplikasi petugas terbuka. Bagian "data terputus" berarti aplikasi ditutup atau layar mati lebih dari 10 menit.' : 'Garis putus-putus di peta menghubungkan titik check-in dan check-out sesuai urutan waktu (bukan jalur jalan sebenarnya). Jarak dihitung garis lurus.'}</p>`;
 }
 function tlDraw() {
   const el = $('#tlmap'); if (!el || S.tab !== 'timeline' || !window.L) return;
@@ -1758,17 +1854,144 @@ function tlDraw() {
   TL.layer.clearLayers();
   const B = tlBuild(), ll = B.pts.map(p => [p.lat, p.lng]), all = [...ll];
   if (ll.length > 1) L.polyline(ll, { color: '#1D3F8F', weight: 5, opacity: .8 }).addTo(TL.layer);
+  else { const seq = []; B.vis.forEach(v => ['in', 'out'].forEach(k => { const p = v[k]; if (p && typeof p.lat === 'number') seq.push([p.lat, p.lng]); }));
+    if (seq.length > 1) L.polyline(seq, { color: staffColor(S.tlStaff), weight: 3, opacity: .85, dashArray: '8 8' }).addTo(TL.layer); }
   if (ll.length) {
     L.circleMarker(ll[0], { radius: 8, color: '#fff', weight: 3, fillColor: '#1E8A52', fillOpacity: 1 }).addTo(TL.layer).bindTooltip('Mulai ' + fmtTime(new Date(B.pts[0].t)));
     L.circleMarker(ll[ll.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#C0392B', fillOpacity: 1 }).addTo(TL.layer).bindTooltip((TL.data && TL.data.active ? 'Posisi terakhir ' : 'Selesai ') + fmtTime(new Date(B.pts[B.pts.length - 1].t)));
   }
   B.vis.forEach((v, i) => { if (typeof v.in?.lat !== 'number') return; all.push([v.in.lat, v.in.lng]);
-    L.marker([v.in.lat, v.in.lng], { icon: pinIcon(v.in.inside === false ? 'bad' : 'ok', String(i + 1)) }).addTo(TL.layer).bindPopup(`<b>${i + 1}. ${esc(v.customerName)}</b><br>${fmtTime(ptTime(v.in))}–${v.out ? fmtTime(ptTime(v.out)) : 'sekarang'}`); });
+    L.marker([v.in.lat, v.in.lng], { icon: staffPin(staffColor(v.username), String(i + 1), { bad: v.in.inside === false }) }).addTo(TL.layer).bindPopup(`<b>${i + 1}. ${esc(v.customerName)}</b><br>${fmtTime(ptTime(v.in))}–${v.out ? fmtTime(ptTime(v.out)) : 'sekarang'}`); });
   if (TL.fit && all.length) { TL.map.fitBounds(all, { padding: [40, 40], maxZoom: 16 }); TL.fit = false; }
   setTimeout(() => TL.map && TL.map.invalidateSize(), 60);
 }
 ACT.goVisit = d => { S.staffFilter = S.tlStaff; setTab('pantau'); setTimeout(() => ACT.goto({ id: d.id }), 400); };
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.change === 'tlstaff') { S.tlStaff = e.target.value; e.target.blur(); tlSub(); renderContent(); } });
+
+/* ---------- Chat admin ↔ petugas ---------- */
+const CH = { threads: {}, msgs: [], cur: null, unsubT: null, unsubM: null, first: true, mFirst: true, draft: '', forceBottom: false };
+const tRef = u => S.db.doc('fv_threads/' + u);
+const mCol = u => S.db.collection('fv_threads/' + u + '/msgs');
+const tsMs = x => { const d = tsDate(x); return d ? d.getTime() : Date.now(); };
+function unreadMine(t) { return t ? ((isMgr() ? t.unreadMgr : t.unreadStaff) || 0) : 0; }
+function chatStart() {
+  chatStop(); if (!S.me || !S.db) return;
+  if (isMgr()) {
+    CH.unsubT = S.db.collection('fv_threads').onSnapshot(sn => {
+      const prev = CH.threads; CH.threads = {}; sn.docs.forEach(d => { CH.threads[d.id] = d.data(); });
+      if (!CH.first) sn.docChanges().forEach(c => { const t = c.doc.data();
+        if (c.type !== 'removed' && t.lastFrom === c.doc.id && (t.unreadMgr || 0) > ((prev[c.doc.id] || {}).unreadMgr || 0) && !(S.tab === 'chat' && CH.cur === c.doc.id)) toast(`💬 ${t.name}: ${t.last}`); });
+      CH.first = false; chatBadge(); chatPaint(); chatMarkRead();
+    }, () => {});
+  } else {
+    CH.cur = S.me;
+    CH.unsubT = tRef(S.me).onSnapshot(sn => { CH.threads = sn.exists ? { [S.me]: sn.data() } : {}; chatBadge(); chatMarkRead(); }, () => {});
+    chatSubMsgs(S.me);
+  }
+}
+function chatStop() {
+  if (typeof CH === 'undefined') return;
+  [CH.unsubT, CH.unsubM].forEach(f => { try { f && f(); } catch (e) {} });
+  CH.unsubT = CH.unsubM = null; CH.threads = {}; CH.msgs = []; CH.first = true; CH.cur = null;
+}
+function chatSubMsgs(u) {
+  if (CH.unsubM) CH.unsubM(); CH.msgs = []; CH.mFirst = true; if (!u) return;
+  CH.unsubM = mCol(u).orderBy('at').limitToLast(300).onSnapshot(sn => {
+    CH.msgs = sn.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!CH.mFirst && !isMgr()) sn.docChanges().forEach(c => { const m = c.doc.data(); if (c.type === 'added' && m.from !== S.me && S.tab !== 'chat') toast(`💬 ${m.fromName}: ${m.text || (m.att ? (m.att.type === 'image' ? '📷 Foto' : '📎 ' + m.att.name) : '')}`); });
+    CH.mFirst = false; chatPaint(); chatMarkRead();
+  }, e => toast('Chat tidak bisa dimuat: ' + errMsg(e), 'bad'));
+}
+function chatBadge() {
+  const n = Object.values(CH.threads).reduce((a, t) => a + unreadMine(t), 0);
+  document.querySelectorAll('.tab[data-tab="chat"]').forEach(b => { let el = b.querySelector('.cbadge'); if (!el) { el = document.createElement('span'); el.className = 'cbadge'; b.appendChild(el); } el.textContent = n > 99 ? '99+' : n; el.hidden = !n; });
+}
+function chatMarkRead() {
+  const u = CH.cur; if (!u || S.tab !== 'chat' || document.visibilityState !== 'visible') return;
+  if (!unreadMine(CH.threads[u])) return;
+  tRef(u).set(isMgr() ? { unreadMgr: 0 } : { unreadStaff: 0 }, { merge: true }).catch(() => {});
+}
+function msgsHTML() {
+  if (!CH.msgs.length) return '<p class="muted" style="text-align:center;margin:30px 0">Belum ada pesan. Mulai percakapan di bawah.</p>';
+  let lastDay = '';
+  return CH.msgs.map(m => {
+    const t = tsDate(m.at) || new Date(), day = dstr(t), sep = day !== lastDay ? `<div class="chat-day">${esc(fmtDate(day))}</div>` : ''; lastDay = day;
+    const mine = m.from === S.me;
+    const a = m.att, att = !a ? '' : a.type === 'image'
+      ? `<button type="button" class="msg-img" data-act="chatImg" data-id="${esc(m.id)}" aria-label="Lihat foto"><img src="${esc(a.data)}" alt="Foto lampiran" loading="lazy"></button>`
+      : `<a class="msg-file" href="${esc(a.data)}" download="${esc(a.name)}">📎 <span><b>${esc(a.name)}</b><small>${fmtSize(a.size)} · ketuk untuk mengunduh</small></span></a>`;
+    return sep + `<div class="msg ${mine ? 'me' : ''}">${mine ? '' : `<span class="msg-n">${esc(m.fromName)}${m.role === 'manager' ? ' · Manager' : ''}</span>`}${att}${m.text ? `<div class="msg-b">${esc(m.text).replace(/\n/g, '<br>')}</div>` : ''}<span class="msg-t">${fmtTime(t)}${m.at ? '' : ' ⏳'}</span></div>`;
+  }).join('');
+}
+function threadRows() {
+  return staffList().filter(s => s.active !== false).map(s => ({ s, t: CH.threads[s.u] }))
+    .sort((a, b) => (unreadMine(b.t) - unreadMine(a.t)) || ((b.t ? tsMs(b.t.lastAt) : 0) - (a.t ? tsMs(a.t.lastAt) : 0)) || a.s.name.localeCompare(b.s.name));
+}
+function threadsHTML() {
+  return threadRows().map(({ s, t }) => `<button type="button" class="chat-th ${CH.cur === s.u ? 'on' : ''}" data-act="chatOpen" data-u="${esc(s.u)}">
+    <span class="dot" style="background:${staffColor(s.u)}"></span>
+    <span class="th-b"><b>${esc(s.name)}</b><small>${t ? esc((t.lastFrom === s.u ? '' : 'Manager: ') + (t.last || '')) : 'Belum ada pesan'}</small></span>
+    <span class="th-r">${t && t.lastAt ? `<small>${fmtTime(tsDate(t.lastAt))}</small>` : ''}${unreadMine(t) ? `<span class="cbadge">${unreadMine(t)}</span>` : ''}</span></button>`).join('') || '<p class="muted" style="padding:14px">Belum ada petugas.</p>';
+}
+function convHTML() {
+  const u = CH.cur;
+  return `<div class="chat-head"><b>${esc(isMgr() ? nameOf(u) : 'Admin / Manager')}</b><span class="muted" style="font-size:12.5px">${isMgr() ? 'Petugas lapangan' : 'Pesan Anda dibaca oleh semua manager'}</span></div>
+    <div class="chat-msgs" id="chat-msgs">${msgsHTML()}</div>
+    <div id="chat-att">${attChip()}</div>
+    <form class="chat-form" data-form="chatSend" autocomplete="off">
+      <label class="btn chat-attach" title="Lampirkan foto atau dokumen" aria-label="Lampirkan foto atau dokumen"><input type="file" class="sr" data-chatfile="1" accept="image/*,application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv">📎</label>
+      <textarea id="chat-input" name="text" rows="1" maxlength="1000" placeholder="Tulis pesan…" data-chatdraft="1">${esc(CH.draft)}</textarea><button class="btn primary" type="submit">Kirim</button></form>`;
+}
+const fmtSize = b => b == null ? '' : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1).replace('.', ',')} MB`;
+const ATT_MAX = 600 * 1024;   // batas dokumen: 600 KB (disimpan di database)
+function attChip() {
+  const a = CH.att; if (!a) return '';
+  if (a.busy) return `<div class="att-chip"><span class="spin sm"></span> Memproses lampiran…</div>`;
+  return `<div class="att-chip">${a.type === 'image' ? `<img src="${esc(a.data)}" alt="">` : '📎'}<span><b>${esc(a.name)}</b><small>${fmtSize(a.size)}</small></span><button type="button" class="ph-x" data-act="chatAttDel" aria-label="Batalkan lampiran">✕</button></div>`;
+}
+const paintAtt = () => { const el = $('#chat-att'); if (el) el.innerHTML = attChip(); };
+async function chatPickFile(f) {
+  if (!f) return;
+  const isImg = /^image\//.test(f.type);
+  if (!isImg && f.size > ATT_MAX) return toast(`Dokumen terlalu besar (${fmtSize(f.size)}). Maksimal 600 KB. Untuk file besar, kirim lewat email atau Google Drive.`, 'bad');
+  CH.att = { busy: true }; paintAtt();
+  try {
+    if (isImg) { const data = await storePhoto(f, null, 1280, 260000); CH.att = { type: 'image', name: f.name || 'foto.jpg', size: Math.round(data.length * 0.75), mime: 'image/jpeg', data }; }
+    else { const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('File tidak bisa dibaca.')); r.readAsDataURL(f); });
+      CH.att = { type: 'file', name: f.name, size: f.size, mime: f.type || 'application/octet-stream', data }; }
+  } catch (e) { CH.att = null; toast(errMsg(e), 'bad'); }
+  paintAtt();
+}
+function chatView() {
+  if (isMgr()) return `<div class="chat mgr"><aside class="chat-list" id="chat-threads">${threadsHTML()}</aside><section class="chat-main">${CH.cur ? convHTML() : '<div class="chat-empty">Pilih petugas di sebelah kiri untuk mulai chat.</div>'}</section></div>`;
+  return `<div class="chat staff"><section class="chat-main">${convHTML()}</section></div>`;
+}
+function chatPaint() {
+  if (S.tab !== 'chat') return;
+  const box = $('#chat-msgs');
+  if (box) { const near = box.scrollHeight - box.scrollTop - box.clientHeight < 120; box.innerHTML = msgsHTML(); if (near || CH.forceBottom) { box.scrollTop = box.scrollHeight; CH.forceBottom = false; } }
+  const tl = $('#chat-threads'); if (tl) tl.innerHTML = threadsHTML();
+}
+function chatAfterRender() { const b = $('#chat-msgs'); if (b) b.scrollTop = b.scrollHeight; chatMarkRead(); }
+FORMS.chatSend = async () => {
+  const ta = $('#chat-input'); const text = (ta.value || '').trim(); const u = CH.cur; const att = CH.att && !CH.att.busy ? CH.att : null;
+  if (CH.att && CH.att.busy) return toast('Tunggu lampiran selesai diproses.');
+  if ((!text && !att) || !u) return;
+  const b = S.db.batch(), inc = firebase.firestore.FieldValue.increment(1);
+  b.set(mCol(u).doc(), { from: S.me, fromName: me().name, role: isMgr() ? 'manager' : 'staff', text, at: SERVER(), ...(att ? { att: { type: att.type, name: att.name, size: att.size, mime: att.mime, data: att.data } } : {}) });
+  const preview = text || (att ? (att.type === 'image' ? '📷 Foto' : '📎 ' + att.name) : '');
+  b.set(tRef(u), { u, name: isMgr() ? nameOf(u) : me().name, last: preview.slice(0, 120), lastAt: SERVER(), lastFrom: S.me, ...(isMgr() ? { unreadStaff: inc } : { unreadMgr: inc }) }, { merge: true });
+  ta.value = ''; CH.draft = ''; CH.att = null; paintAtt(); CH.forceBottom = true; ta.style.height = ''; ta.focus();
+  const ok = await saveSoon(b.commit()); if (!ok) toast('Sinyal lemah: pesan terkirim otomatis saat ada sinyal.');
+};
+ACT.chatAttDel = () => { CH.att = null; paintAtt(); };
+ACT.chatImg = d => { const m = CH.msgs.find(x => x.id === d.id); if (!m || !m.att) return;
+  openModal(`${sheetHead('Foto dari ' + m.fromName)}<div class="sheet-b"><img src="${esc(m.att.data)}" alt="Foto lampiran" style="width:100%;border-radius:10px;display:block"><p class="muted">${esc(fmtStamp(tsDate(m.at) || new Date()))}${m.text ? '<br>' + esc(m.text) : ''}</p><p><a class="btn sm" href="${esc(m.att.data)}" download="${esc(m.att.name || 'foto.jpg')}">${ICON.dl}Unduh foto</a></p></div>`, true); };
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.chatfile) { const f = e.target.files && e.target.files[0]; e.target.value = ''; chatPickFile(f); } });
+ACT.chatOpen = d => { CH.cur = d.u; CH.draft = ''; CH.att = null; chatSubMsgs(d.u); renderContent(); };
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.chatdraft) { CH.draft = e.target.value; e.target.style.height = 'auto'; e.target.style.height = Math.min(140, e.target.scrollHeight) + 'px'; } });
+document.addEventListener('keydown', e => { if (e.target.id === 'chat-input' && e.key === 'Enter' && !e.shiftKey && !TOUCH.matches) { e.preventDefault(); e.target.form.requestSubmit(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chatMarkRead(); });
 
 /* ---------- Arsip & backup bulanan ---------- */
 const ARCH = { name: 'kunjungan-lapangan', label: 'Kunjungan Lapangan', what: 'data kunjungan', main: 'fv_visits', photos: 'fv_photos', mark: true,

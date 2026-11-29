@@ -172,3 +172,13 @@ Lakukan backup dan hapus dari **komputer** (bukan HP), karena file satu bulan bi
 **Manager:** menu **Timeline**, lalu pilih tanggal dan petugas. Tampil peta rute (hijau = mulai, merah = posisi terakhir/selesai, pin bernomor = kunjungan) dan urutan kegiatan: perjalanan (jarak, durasi), tiba di customer, dan seterusnya. Bagian "data terputus" menandakan aplikasi ditutup atau layar mati lebih dari 10 menit.
 
 Perlu Rules terbaru (bagian `fv_tracks`) dari file `firestore.rules`.
+
+---
+
+# Chat admin ↔ petugas
+
+- **Petugas:** menu **Chat** di menu bawah, berisi satu percakapan dengan tim manager.
+- **Manager:** menu **Chat**, berisi daftar petugas (angka merah = pesan belum dibaca) dan percakapannya. Semua manager bisa membaca dan membalas.
+- Pesan masuk secara langsung. Jika sedang di menu lain, muncul notifikasi di dalam aplikasi dan angka merah di menu Chat.
+- Perlu Rules terbaru (bagian `fv_threads`).
+- Notifikasi saat aplikasi tertutup (push notification) belum tersedia, karena memerlukan Firebase Cloud Functions (paket Blaze).
