@@ -1,5 +1,5 @@
 // Service worker: membuat aplikasi bisa dipasang dan tetap terbuka saat sinyal lemah.
-const CACHE = 'lapangan-v1';
+const CACHE = 'lapangan-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -22,4 +22,13 @@ self.addEventListener('fetch', e => {
       return r;
     })));
   }
+});
+
+// buka aplikasi saat notifikasi pesan diketuk
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ('focus' in c) return c.focus(); }
+    return clients.openWindow('./');
+  }));
 });
