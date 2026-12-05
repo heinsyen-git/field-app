@@ -1,5 +1,5 @@
 // Service worker: membuat aplikasi bisa dipasang dan tetap terbuka saat sinyal lemah.
-const CACHE = 'lapangan-v2';
+const CACHE = 'lapangan-v4';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -8,7 +8,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  if (url.hostname.endsWith('googleapis.com') && !url.hostname.startsWith('fonts')) return; // data Firestore: jangan di-cache
+  if (url.hostname.endsWith('googleapis.com') && !url.hostname.startsWith('fonts')) return; // data Firestore & Google Maps: jangan di-cache
+  if (url.hostname === 'maps.gstatic.com' || url.hostname.endsWith('.google.com')) return;   // gambar Google Maps: jangan di-cache
   const sameOrigin = url.origin === location.origin;
   const isPage = req.mode === 'navigate' || (sameOrigin && /(\/|index\.html|config\.js)$/.test(url.pathname));
   if (isPage) { // network first: selalu ambil versi terbaru bila online
