@@ -1,5 +1,5 @@
 // Service worker: membuat aplikasi bisa dipasang dan tetap terbuka saat sinyal lemah.
-const CACHE = 'lapangan-v4';
+const CACHE = 'lapangan-v5';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

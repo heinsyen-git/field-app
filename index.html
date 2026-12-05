@@ -142,6 +142,18 @@ main{padding:22px 0 60px}
 .stat span{color:var(--ink-2);font-size:13px}
 .stat.wait b{color:var(--wait)} .stat.bad b{color:var(--bad)} .stat.ok b{color:var(--ok)}
 .sec-title{font-size:18px;margin:26px 0 12px}
+.vlist{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.vrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.vrow:last-child{border-bottom:0}
+.vrow:hover{background:var(--surface-2)}
+.vrow .no{width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-size:13.5px}
+.vrow .vc{min-width:0}
+.vrow .vc b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.vrow .vc small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.vrow .vs{display:grid;gap:4px;justify-items:end}
+.vrow .vs .ar{color:var(--muted);font-size:18px;line-height:1}
+#vd-body .rep{box-shadow:none}
+
 
 /* report cards */
 .reps{display:grid;gap:14px}
@@ -936,7 +948,7 @@ function renderContent() {
   c.innerHTML = (VIEWS[S.tab] || (() => ''))();
   if (S.tab === 'chat') setTimeout(chatAfterRender, 0);
   if (typeof chatBadge === 'function') chatBadge();
-  if (['kunjungan', 'riwayat', 'pantau'].includes(S.tab)) loadMedia(shownVisits());
+  if (VD) vdPaint();
 }
 document.addEventListener('focusout', () => setTimeout(() => { if (S.pending) renderContent(); }, 60));
 setInterval(() => { if (S.tab === 'kunjungan' && S.active.length) renderContent(); }, 60000);
@@ -1031,6 +1043,23 @@ function visitCard(v, mgr) {
     </div></article>`;
 }
 
+const fmtDs = ds => { const [y, m, d] = String(ds || '').split('-'); return d ? `${d}/${m}/${y}` : ''; };
+function visitList(vs, mgr) {
+  const rows = vs.slice().sort((a, b) => ptTime(a.in) - ptTime(b.in));
+  return `<div class="vlist">${rows.map((v, i) => { const fl = mgr ? flagsOf(v).length : 0;
+    return `<button type="button" class="vrow" id="v-${esc(v.id)}" data-act="vdet" data-id="${esc(v.id)}">
+      <span class="no">${i + 1}</span>
+      <span class="vc"><b>${esc(v.customerName)}</b><small>${fmtDs(v.date)} · ${fmtTime(ptTime(v.in))}–${v.out ? fmtTime(ptTime(v.out)) : '…'}${mgr ? ' · ' + esc(v.staffName) : ''}</small></span>
+      <span class="vs">${v.status === 'selesai' ? chip('Selesai', 'ok') : chip('Berlangsung', 'go')}${fl ? chip(`⚠ ${fl}`, 'bad') : ''}</span></button>`; }).join('')}</div>`;
+}
+let VD = null;
+function vdPaint() {
+  const v = S.visits.find(x => x.id === VD) || S.active.find(x => x.id === VD); const b = $('#vd-body');
+  if (!v) { if (b) closeModal(); return; }
+  if (b) b.innerHTML = visitCard(v, isMgr());
+  return v;
+}
+
 /* ---------- views ---------- */
 const VIEWS = {
   kunjungan() {
@@ -1057,7 +1086,7 @@ const VIEWS = {
     if (!S.visLoaded) return tc + top + loadingBlock();
     const mine = S.visits.filter(v => v.username === S.me && !S.active.some(a => a.id === v.id));
     top = tc + top;
-    return top + (mine.length ? `<h2 class="sec-title">Kunjungan hari ini (${mine.length})</h2><div class="reps">${mine.map(v => visitCard(v, false)).join('')}</div>`
+    return top + (mine.length ? `<h2 class="sec-title">Kunjungan hari ini (${mine.length})</h2>${visitList(mine, false)}<p class="muted" style="font-size:12.5px;text-align:center">Ketuk salah satu kunjungan untuk melihat detail dan foto.</p>`
       : `<p class="muted" style="text-align:center">${S.active.length ? '' : 'Belum ada kunjungan hari ini.'}</p>`);
   },
   riwayat() {
@@ -1065,7 +1094,7 @@ const VIEWS = {
     const mine = S.visits.filter(v => v.username === S.me);
     const head = `<h2 class="sec-title" style="margin-top:0">${esc(fmtDate(S.date))}</h2>`;
     if (!mine.length) return head + `<div class="empty"><h3>Tidak ada kunjungan</h3><p>Pilih tanggal lain untuk melihat riwayat kunjungan Anda.</p></div>`;
-    return head + `<div class="reps">${mine.map(v => visitCard(v, false)).join('')}</div>`;
+    return head + visitList(mine, false);
   },
   akun() {
     const n = me().name || '';
@@ -1087,7 +1116,7 @@ const VIEWS = {
       <div class="stat"><b>${new Set(vs.map(v => v.username)).size}</b><span>Petugas aktif</span></div>
       <div class="stat"><b>${fmtKm([...new Set(vs.map(v => v.username))].reduce((a, u) => a + dayKm(u, vs), 0))}</b><span>Total jarak (garis lurus)</span></div></div>`;
     if (!vs.length) return stats + `<div class="empty"><h3>Belum ada kunjungan</h3><p>Check-in petugas untuk ${esc(fmtDate(S.date))} akan muncul di sini dan di peta secara langsung.</p></div>`;
-    return stats + lastPosHTML(vs) + `<div class="reps">${vs.map(v => visitCard(v, true)).join('')}</div>`;
+    return stats + lastPosHTML(vs) + `<h2 class="sec-title">Daftar kunjungan (${vs.length})</h2>` + visitList(vs, true);
   },
   customer() {
     if (!S.customers.length) return `<div class="empty"><h3>Belum ada customer</h3><p>Tambahkan customer beserta titik lokasinya agar sistem bisa memeriksa apakah petugas benar-benar check-in di lokasi.</p><button class="btn primary" data-act="custForm">${ICON.plus}Tambah customer</button></div>`;
@@ -1262,6 +1291,7 @@ function openModal(html, wide) {
   m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
 }
 function closeModal() {
+  VD = null;
   if (G && G.stop) G.stop(); G = null;
   if (MODALMAP) { try { MODALMAP.remove(); } catch (e) {} MODALMAP = null; }
   const m = $('#modal'); m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); m.innerHTML = '';
@@ -1652,12 +1682,18 @@ const ACT = {
   checkout: d => openCheck('out', d.id),
   regps: () => startGPS(),
   async install() { if (!installEvt) return toast('Buka menu ⋮ di Chrome, lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".'); installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; },
-  goto: d => { MAP && MAP.closePopup(); const el = document.getElementById('v-' + d.id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.animate([{ outline: '3px solid var(--mop)' }, { outline: '3px solid transparent' }], { duration: 1600 }); } },
+  goto: d => { MAP && MAP.closePopup(); ACT.vdet(d); },
+  vdet: d => {
+    const v = S.visits.find(x => x.id === d.id) || S.active.find(x => x.id === d.id); if (!v) return;
+    openModal(`${sheetHead(`${v.customerName} · ${fmtDs(v.date)}`)}<div class="sheet-b" id="vd-body"></div>`, true);
+    VD = v.id; vdPaint(); loadMedia([v]);
+  },
   zoom: d => {
     const v = S.visits.find(x => x.id === d.id) || S.active.find(x => x.id === d.id); if (!v) return;
     const mm = media(v) || {}; const src = d.k === 'selfie' ? mm.in_selfie : d.k === 'out' ? mm.out_photo : mm.in_photo, p = d.k === 'out' ? v.out : v.in; if (!src) return;
-    const label = { in: 'foto lokasi', selfie: 'selfie', out: 'foto selesai' }[d.k];
-    openModal(`${sheetHead(`${v.customerName}, ${label}`)}<div class="sheet-b"><img src="${esc(src)}" alt="${label} ${esc(v.customerName)}" style="width:100%;border-radius:10px;display:block"><p class="muted">${esc(v.staffName)}, ${fmtTimeS(ptTime(p))}, ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)} (±${p.acc} m) <a href="${gmaps(p.lat, p.lng)}" target="_blank" rel="noopener">Buka di Google Maps</a></p></div>`, true);
+    const label = { in: 'foto datang', selfie: 'selfie', out: 'foto keluar' }[d.k];
+    const back = VD === v.id ? `<button type="button" class="btn sm" data-act="vdet" data-id="${esc(v.id)}" style="margin-bottom:10px">← Kembali ke detail</button>` : '';
+    openModal(`${sheetHead(`${v.customerName}, ${label}`)}<div class="sheet-b">${back}<img src="${esc(src)}" alt="${label} ${esc(v.customerName)}" style="width:100%;border-radius:10px;display:block"><p class="muted">${esc(v.staffName)}, ${fmtTimeS(ptTime(p))}, ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)} (±${p.acc} m) <a href="${gmaps(p.lat, p.lng)}" target="_blank" rel="noopener">Buka di Google Maps</a></p></div>`, true);
   },
   sigClear: () => initSig(),
   pw: () => openModal(`${sheetHead('Ganti password')}<form data-form="pw"><div class="sheet-b">
