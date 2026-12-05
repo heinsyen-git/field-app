@@ -182,3 +182,41 @@ Perlu Rules terbaru (bagian `fv_tracks`) dari file `firestore.rules`.
 - Pesan masuk secara langsung. Jika sedang di menu lain, muncul notifikasi di dalam aplikasi dan angka merah di menu Chat.
 - Perlu Rules terbaru (bagian `fv_threads`).
 - Notifikasi saat aplikasi tertutup (push notification) belum tersedia, karena memerlukan Firebase Cloud Functions (paket Blaze).
+
+---
+
+# Memakai Google Maps (opsional)
+
+Jika `googleMapsKey` di `config.js` diisi, semua peta (Pemantauan, Timeline, check-in, Customer) memakai **Google Maps**, termasuk pilihan **Peta / Satelit**. Jika dikosongkan, atau key bermasalah, aplikasi otomatis memakai peta OpenStreetMap.
+
+## 1. Buat project Google Cloud khusus Maps
+Disarankan project **terpisah** dari Firebase, supaya Firebase tetap di paket gratis Spark.
+1. Buka https://console.cloud.google.com, klik pemilih project di atas, lalu **New project**. Nama: `woori-maps`, lalu **Create**.
+2. Pastikan project `woori-maps` yang terpilih.
+
+## 2. Aktifkan penagihan (billing)
+Google mewajibkan akun penagihan (kartu kredit/debit) untuk Google Maps, walaupun pemakaiannya di dalam kuota gratis.
+1. Menu ☰, lalu **Billing**, lalu **Link a billing account** (atau buat baru), lalu ikuti langkahnya.
+
+## 3. Aktifkan Maps JavaScript API
+1. Menu ☰, lalu **APIs & Services**, lalu **Library**.
+2. Cari **Maps JavaScript API**, lalu klik **Enable**.
+
+## 4. Buat dan kunci API key
+1. **APIs & Services**, lalu **Credentials**, lalu **+ Create credentials**, lalu **API key**. Salin key-nya (diawali `AIza...`).
+2. Klik key tersebut untuk mengatur pembatasan:
+   - **Application restrictions**: pilih **Websites**, lalu tambahkan `https://heinsyen-git.github.io/*`
+     (jika nanti pindah ke Firebase Hosting, tambahkan juga `https://field-app-27a44.web.app/*`).
+   - **API restrictions**: pilih **Restrict key**, lalu centang hanya **Maps JavaScript API**.
+3. Klik **Save**.
+
+## 5. Pasang batas biaya (sangat disarankan)
+1. **Billing**, lalu **Budgets & alerts**, lalu **Create budget**. Contoh: Rp50.000 per bulan, dengan email peringatan di 50%, 90%, dan 100%.
+2. **APIs & Services**, lalu **Maps JavaScript API**, lalu **Quotas & System Limits**. Turunkan **Map loads per day**, misalnya menjadi **300**, supaya tidak pernah melewati kuota gratis.
+
+## 6. Masukkan key ke aplikasi
+1. Buka `config.js`, isi baris `googleMapsKey: ""` menjadi `googleMapsKey: "AIza...key-Anda..."`.
+2. Unggah `config.js` ke repository **field-app** di GitHub, lalu **Commit changes**.
+3. Buka aplikasi dan tekan **Ctrl+Shift+R**. Peta kini memakai Google Maps.
+
+Jika muncul pesan "Google Maps API key ditolak", periksa: billing aktif, Maps JavaScript API sudah di-Enable, dan alamat situs sudah ditambahkan di Application restrictions.
